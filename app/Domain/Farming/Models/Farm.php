@@ -9,6 +9,7 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasManyThrough;
 use Illuminate\Database\Eloquent\SoftDeletes;
 
 class Farm extends Model
@@ -50,9 +51,9 @@ class Farm extends Model
         return $this->hasMany(Field::class);
     }
 
-    public function harvests(): HasMany
+    public function harvests(): HasManyThrough
     {
-        return $this->hasMany(HarvestBatch::class);
+        return $this->hasManyThrough(HarvestBatch::class, Field::class);
     }
 
     public function getActiveFieldsAttribute(): int
@@ -62,7 +63,7 @@ class Farm extends Model
 
     public function getTotalProductionAttribute(): float
     {
-        return $this->harvests()->sum('quantity');
+        return $this->harvests()->sum('wet_weight');
     }
 
     public function scopeActive($query)
@@ -73,6 +74,6 @@ class Farm extends Model
     public function scopeWithStats($query)
     {
         return $query->withCount(['fields', 'harvests'])
-            ->withSum('harvests', 'quantity');
+            ->withSum('harvests', 'wet_weight');
     }
 }

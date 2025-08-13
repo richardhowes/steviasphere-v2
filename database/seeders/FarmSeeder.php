@@ -118,19 +118,16 @@ class FarmSeeder extends Seeder
             $harvestDate = now()->subDays(rand(1, 60));
             
             HarvestBatch::create([
-                'batch_number' => sprintf('HB-%s-%04d', $harvestDate->format('Ymd'), $i),
-                'farm_id' => $farm->id,
+                'batch_code' => sprintf('HB-%s-%04d', $harvestDate->format('Ymd'), $i),
                 'field_id' => $field->id,
                 'harvest_date' => $harvestDate,
-                'quantity' => rand(50, 500) + (rand(0, 99) / 100),
-                'moisture_content' => rand(60, 85) + (rand(0, 99) / 100),
-                'temperature' => rand(20, 35) + (rand(0, 99) / 100),
-                'quality_grade' => ['A', 'A', 'B', 'B', 'B', 'C'][rand(0, 5)],
-                'harvested_by' => $users[rand(0, count($users) - 1)]->id,
-                'received_by' => $users[rand(0, count($users) - 1)]->id,
-                'status' => ['pending', 'in_transit', 'delivered', 'processing', 'processed'][rand(0, 4)],
+                'row_start' => rand(1, 50),
+                'row_end' => rand(51, 100),
+                'wet_weight' => rand(200, 800) + (rand(0, 99) / 100),
+                'status' => ['scheduled', 'in_progress', 'completed', 'delivered'][rand(0, 3)],
+                'delivery_date' => $harvestDate->copy()->addDays(rand(0, 2)),
+                'received_weight' => rand(200, 800) + (rand(0, 99) / 100),
                 'notes' => 'Sample harvest batch for testing',
-                'qr_code' => 'QR-' . strtoupper(uniqid()),
             ]);
         }
     }

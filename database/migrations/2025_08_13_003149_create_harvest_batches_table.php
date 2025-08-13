@@ -13,36 +13,32 @@ return new class extends Migration
     {
         Schema::create('harvest_batches', function (Blueprint $table) {
             $table->id();
-            $table->string('batch_number')->unique();
-            $table->foreignId('farm_id')->constrained()->onDelete('restrict');
+            $table->string('batch_code')->unique();
+            // Remove farm_id as it's accessible through field relationship
             $table->foreignId('field_id')->constrained()->onDelete('restrict');
-            $table->dateTime('harvest_date');
-            $table->decimal('quantity', 10, 2)->comment('Quantity in kg');
-            $table->decimal('moisture_content', 5, 2)->nullable()->comment('Moisture percentage');
-            $table->decimal('temperature', 5, 2)->nullable()->comment('Temperature in Celsius');
-            $table->enum('quality_grade', ['A', 'B', 'C', 'Rejected'])->nullable();
-            $table->foreignId('harvested_by')->nullable()->constrained('users')->onDelete('set null');
-            $table->foreignId('received_by')->nullable()->constrained('users')->onDelete('set null');
+            $table->date('harvest_date');
+            $table->integer('row_start')->nullable();
+            $table->integer('row_end')->nullable();
+            $table->decimal('wet_weight', 10, 2)->comment('Wet weight in kg');
+            $table->decimal('received_weight', 10, 2)->nullable()->comment('Weight when received at processing');
+            $table->date('delivery_date')->nullable();
             $table->enum('status', [
-                'pending',
-                'in_transit', 
+                'scheduled',
+                'in_progress',
+                'completed',
                 'delivered',
                 'processing',
-                'processed',
-                'rejected'
-            ])->default('pending');
+                'processed'
+            ])->default('scheduled');
             $table->text('notes')->nullable();
-            $table->string('qr_code')->unique()->nullable();
-            $table->json('metadata')->nullable()->comment('Additional harvest data');
+            $table->boolean('is_dried')->default(false);
             $table->timestamps();
             $table->softDeletes();
             
-            $table->index('batch_number');
-            $table->index('farm_id');
+            $table->index('batch_code');
             $table->index('field_id');
             $table->index('harvest_date');
             $table->index('status');
-            $table->index('quality_grade');
         });
     }
 

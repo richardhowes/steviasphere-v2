@@ -55,8 +55,7 @@ class FarmService extends BaseService
         $stats = [
             'total_fields' => $farm->fields->count(),
             'active_fields' => $farm->fields->where('status', 'active')->count(),
-            'total_production' => $farm->harvests->sum('quantity'),
-            'average_moisture' => $farm->harvests->avg('moisture_content'),
+            'total_production' => $farm->harvests->sum('wet_weight'),
             'recent_harvests' => $farm->harvests()->latest()->limit(5)->get(),
         ];
 
