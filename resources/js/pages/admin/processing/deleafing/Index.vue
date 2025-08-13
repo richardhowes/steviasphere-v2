@@ -4,7 +4,7 @@ import AppLayout from '@/layouts/AppLayout.vue';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { Plus, Leaf, Package, Layers, Scale } from 'lucide-vue-next';
+import { Plus, Leaf, Package, Layers, Scale, Eye } from 'lucide-vue-next';
 import { computed } from 'vue';
 
 const props = defineProps<{
@@ -156,9 +156,13 @@ const formatDate = (dateString: string) => {
                                         Bales: {{ batch.bales?.length || 0 }}
                                     </p>
                                 </div>
-                                <Button variant="outline" size="sm" as-child>
-                                    <Link :href="`/admin/deleafing-batches/${batch.id}`">View Details</Link>
-                                </Button>
+                                <div class="flex items-center gap-2">
+                                    <Button variant="ghost" size="icon" as-child>
+                                        <Link :href="`/admin/deleafing-batches/${batch.id}`" title="View Details">
+                                            <Eye class="h-4 w-4" />
+                                        </Link>
+                                    </Button>
+                                </div>
                             </div>
                         </div>
                         <div v-else class="text-center py-8 text-muted-foreground">
