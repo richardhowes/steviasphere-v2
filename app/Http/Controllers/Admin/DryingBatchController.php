@@ -42,9 +42,11 @@ class DryingBatchController extends Controller
                     'id' => $batch->id,
                     'batch_code' => $batch->batch_code,
                     'wet_weight' => $batch->wet_weight,
-                    'harvest_date' => $batch->harvest_date->format('Y-m-d'),
-                    'field' => $batch->field->name,
-                    'farm' => $batch->field->farm->name,
+                    'harvest_date' => $batch->harvest_date,
+                    'field' => [
+                        'name' => $batch->field->name ?? 'Unknown',
+                        'farm' => $batch->field->farm->name ?? 'Unknown',
+                    ],
                 ];
             });
 

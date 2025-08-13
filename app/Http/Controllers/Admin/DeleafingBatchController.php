@@ -31,10 +31,10 @@ class DeleafingBatchController extends Controller
 
     public function create(): Response
     {
-        $availableBags = $this->deleafingService->getAvailableDriedBags();
+        $driedBags = $this->deleafingService->getAvailableDriedBags();
 
         return Inertia::render('admin/processing/deleafing/Create', [
-            'availableBags' => $availableBags,
+            'driedBags' => $driedBags,
         ]);
     }
 

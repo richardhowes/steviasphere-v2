@@ -126,7 +126,7 @@
 - [x] Create API controllers for drying and deleafing
 - [x] Add comprehensive seeders with test data
 - [x] Build Inertia pages for processing (Index pages completed)
-- [ ] Build Create/Edit/Show pages for processing
+- [x] Build Create/Show pages for processing (Create and Show pages completed for both drying and deleafing)
 - [ ] Write tests for processing domain
 
 ### Stock Management - NEXT PRIORITY
