@@ -24,9 +24,20 @@ class FarmController extends Controller
     {
         $filters = $request->only(['search', 'status']);
         
+        // Calculate stats
+        $stats = [
+            'total_farms' => \App\Domain\Farming\Models\Farm::count(),
+            'active_farms' => \App\Domain\Farming\Models\Farm::where('status', 'active')->count(),
+            'total_area' => \App\Domain\Farming\Models\Farm::sum('total_area'),
+            'cultivable_area' => \App\Domain\Farming\Models\Farm::sum('cultivable_area'),
+            'total_fields' => \App\Domain\Farming\Models\Field::count(),
+            'recent_harvests' => \App\Domain\Farming\Models\HarvestBatch::where('harvest_date', '>=', now()->subDays(30))->count(),
+        ];
+        
         return Inertia::render('admin/farms/Index', [
             'farms' => $this->farmService->getFarmsWithStats($filters),
             'filters' => $filters,
+            'stats' => $stats,
         ]);
     }
 
