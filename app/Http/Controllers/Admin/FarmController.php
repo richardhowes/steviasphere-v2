@@ -46,7 +46,11 @@ class FarmController extends Controller
      */
     public function create(): Response
     {
-        return Inertia::render('admin/farms/Create');
+        return Inertia::render('admin/farms/Create', [
+            'users' => \App\Models\User::select('id', 'name', 'email')
+                ->orderBy('name')
+                ->get(),
+        ]);
     }
 
     /**

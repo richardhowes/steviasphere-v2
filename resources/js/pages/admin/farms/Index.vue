@@ -1,8 +1,8 @@
 <template>
-  <AppLayout>
+  <AppLayout :breadcrumbs="breadcrumbs">
     <Head title="Farms" />
 
-    <div class="space-y-6">
+    <div class="space-y-6 p-6">
       <!-- Header -->
       <div class="flex items-center justify-between">
         <div>
@@ -13,12 +13,10 @@
         </div>
         <Link
           :href="route('admin.farms.create')"
-          class="inline-flex items-center gap-2"
+          class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground hover:bg-primary/90 rounded-md transition-colors"
         >
-          <Button>
-            <Plus class="h-4 w-4" />
-            Add Farm
-          </Button>
+          <Plus class="h-4 w-4" />
+          Add Farm
         </Link>
       </div>
 
@@ -95,7 +93,7 @@
                 <SelectValue placeholder="All Status" />
               </SelectTrigger>
               <SelectContent>
-                <SelectItem value="">All Status</SelectItem>
+                <SelectItem value="all">All Status</SelectItem>
                 <SelectItem value="active">Active</SelectItem>
                 <SelectItem value="inactive">Inactive</SelectItem>
                 <SelectItem value="suspended">Suspended</SelectItem>
@@ -167,15 +165,17 @@
                   </td>
                   <td class="px-6 py-4 text-right text-sm">
                     <div class="flex items-center justify-end gap-2">
-                      <Link :href="route('admin.farms.show', farm.id)">
-                        <Button variant="ghost" size="sm">
-                          <Eye class="h-4 w-4" />
-                        </Button>
+                      <Link
+                        :href="route('admin.farms.show', farm.id)"
+                        class="inline-flex items-center justify-center h-9 w-9 rounded-md text-sm font-medium ring-offset-background transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      >
+                        <Eye class="h-4 w-4" />
                       </Link>
-                      <Link :href="route('admin.farms.edit', farm.id)">
-                        <Button variant="ghost" size="sm">
-                          <Edit class="h-4 w-4" />
-                        </Button>
+                      <Link
+                        :href="route('admin.farms.edit', farm.id)"
+                        class="inline-flex items-center justify-center h-9 w-9 rounded-md text-sm font-medium ring-offset-background transition-colors hover:bg-accent hover:text-accent-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2"
+                      >
+                        <Edit class="h-4 w-4" />
                       </Link>
                     </div>
                   </td>
@@ -192,11 +192,12 @@
               Get started by creating a new farm.
             </p>
             <div class="mt-6">
-              <Link :href="route('admin.farms.create')">
-                <Button>
-                  <Plus class="mr-2 h-4 w-4" />
-                  Add Farm
-                </Button>
+              <Link
+                :href="route('admin.farms.create')"
+                class="inline-flex items-center gap-2 px-4 py-2 bg-primary text-primary-foreground hover:bg-primary/90 rounded-md transition-colors"
+              >
+                <Plus class="h-4 w-4" />
+                Add Farm
               </Link>
             </div>
           </div>
@@ -257,6 +258,7 @@ import {
   Eye,
   Edit,
 } from 'lucide-vue-next'
+import type { BreadcrumbItemType } from '@/types'
 
 interface Farm {
   id: number
@@ -321,6 +323,11 @@ const filters = ref({
   search: props.filters.search || '',
   status: props.filters.status || '',
 })
+
+const breadcrumbs: BreadcrumbItemType[] = [
+  { title: 'Dashboard', href: route('dashboard') },
+  { title: 'Farms', href: route('admin.farms.index') },
+]
 
 const formatNumber = (value: number) => {
   return new Intl.NumberFormat('en-US', {
